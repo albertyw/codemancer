@@ -16,7 +16,6 @@ server {
     server_name     codemancer.com;
 
     include snippets/ssl.conf;
-    resolver 127.0.0.1 [::1];
 
     rewrite         ^ https://www.codemancer.com$request_uri;
 }
@@ -34,7 +33,6 @@ server {
 
     include snippets/ssl.conf;
     include snippets/gzip.conf;
-    resolver 127.0.0.1 [::1];
 
     location / {
         include           snippets/headers.conf;
