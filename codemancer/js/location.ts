@@ -28,6 +28,11 @@ export const targetLocation = losAltosLocation;
 */
 
 
+// ~11 km precision, so precise location never reaches request logs
+export function roundCoordinate(value: number): number {
+  return Math.round(value * 10) / 10;
+}
+
 function loadCachedLocation(): LocationData {
   const cached = Storage.getExpirableData(locationStorageKey, locationStorageDuration, false, locationStorageVersion);
   if (cached) {
@@ -60,8 +65,8 @@ export class Location {
       });
     }).then((coordinates: GeolocationCoordinates) => {
       const url = new URL(baseURL, window.location.href);
-      url.searchParams.set('latitude', coordinates.latitude.toString());
-      url.searchParams.set('longitude', coordinates.longitude.toString());
+      url.searchParams.set('latitude', roundCoordinate(coordinates.latitude).toString());
+      url.searchParams.set('longitude', roundCoordinate(coordinates.longitude).toString());
       return requestPromise(url.href, cacheDuration, backupDuration);
     }).then((data) => {
       Storage.setExpirableData(locationStorageKey, JSON.stringify(data), locationStorageVersion);
