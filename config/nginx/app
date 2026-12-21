@@ -17,7 +17,7 @@ server {
 
     include snippets/ssl.conf;
 
-    rewrite         ^ https://www.codemancer.com$request_uri;
+    return          301 https://www.codemancer.com$request_uri;
 }
 
 
